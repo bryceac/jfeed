@@ -130,7 +130,7 @@ impl Serialize for Dates {
             }
 
             if let Some(date_modified) = self.modified {
-                state.serialize_field("date_published", &date_modified.to_rfc3339())?;
+                state.serialize_field("date_modified", &date_modified.to_rfc3339())?;
             }
 
             state.end()
