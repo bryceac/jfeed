@@ -6,7 +6,7 @@
 
 **Description:** A crate for Rust that allows one to read and write JSON feeds.
 
-**Version:** 0.1.1
+**Version:** 0.1.2
 
 ## Notes
 
@@ -24,6 +24,11 @@ This crate has been tested on Rust 1.93 on macOS Tahoe. It is not known if it wi
 <dd>
 <p>Change URL types to URI, to allow for relative URLs.</p>
 <p>Released 7/2/2026</p>
+</dd>
+<dt style="font-weight:bold">0.1.2</dt>
+<dd>
+<p>Fix dates serialization bug, where modified date is set to publised.</p>
+<p>Released 12/7/2026</p>
 </dd>
 </dl>
 
@@ -57,7 +62,7 @@ This crate has been tested on Rust 1.93 on macOS Tahoe. It is not known if it wi
 <p>When I was originally looking for crates to deal with JSON feeds, 
 his crate was actually the one that I wanted to use, as it used a patterns common to Rust, unlike <a href="https://crates.io/crates/json-feed-model">json-feed-model</a>, which uses code similiar to Java.</p>
 <p>Sadly, Paul&#39;s crate appears to be unmaintained, and there is a pull request on it that was never merged.</p>
-<p>However, my biggest reason for not forking his work is because it felt like I would have put in as much effort as I did with this because he did some things that I don&#39;t agree with with.</p>
+<p>However, my biggest reason for not forking his work is because it felt like I would have put in as much effort as I did with this because he did some things that I don&#39;t agree with.</p>
 <p>For example, the JSON feed spec notes down data types as they would be
 found in Javascript, but then notes that some of them are actually URLs.</p>
 <p>Paul follows this verbatim, while you would typically want a URL type in Swift for these instances.</p>
