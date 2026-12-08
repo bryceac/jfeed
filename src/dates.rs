@@ -79,8 +79,8 @@ impl DatesBuilder {
             },
             (None, Some(modified)) => match DateTime::parse_from_rfc3339(&modified) {
                 Ok(date_modified) => Ok(Dates { 
-                    published: Some(date_modified.into()), 
-                    modified: None 
+                    published: None, 
+                    modified: Some(date_modified.into()) 
                 }),
                 Err(error) => Err(DatesBuildError::DateParseError(error))
             },
