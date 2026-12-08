@@ -6,7 +6,7 @@
 
 **Description:** A crate for Rust that allows one to read and write JSON feeds.
 
-**Version:** 0.1.2
+**Version:** 0.1.3
 
 ## Notes
 
@@ -29,6 +29,11 @@ This crate has been tested on Rust 1.93 on macOS Tahoe. It is not known if it wi
 <dd>
 <p>Fix dates serialization bug, where modified date is set to publised.</p>
 <p>Released 12/7/2026</p>
+</dd>
+<dt style="font-weight:bold">0.1.3</dt>
+<dd>
+<p>Fix date builder for when only modified date is given.</p>
+<p>Released 12/8/2026</p>
 </dd>
 </dl>
 
