@@ -153,7 +153,7 @@ while those, like Hubs, that require everything does not have a builder pattern.
 
 ### Limitations
 
-Aside from some things being required for feeds that the JSON spec claims to be optional, this crate does not support extensions, which are talked about <a href="jsonfeed.org/version/1.1/index.html#extensions">here</a>.
+Aside from some things being required for feeds that the JSON spec claims to be optional, this crate does not support extensions, which are talked about <a href="https://jsonfeed.org/version/1.1/index.html#extensions">here</a>.
 
 If you need them, you can either add them in and make a pull request or
 you can look elsewhere, since I don't plan to implement them until I need them.
