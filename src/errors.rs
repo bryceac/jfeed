@@ -1,6 +1,5 @@
 use std::{ error::Error, fmt };
 use http::uri::InvalidUri;
-use chrono::format::ParseError as ChronoParseError;
 
 /**
  * The possible errors that can occur when
@@ -67,7 +66,7 @@ impl Error for ContentBuildError {}
 /// possible errors when building dates
 #[derive(Debug)]
 pub enum DatesBuildError {
-    DateParseError(ChronoParseError),
+    InvalidTimestamp,
     NoDates,
 }
 
@@ -75,7 +74,7 @@ impl fmt::Display for DatesBuildError {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> fmt::Result {
         match self {
             Self::NoDates => write!(f, "No data found. Please provide either a publication or modification date."),
-            Self::DateParseError(parse_error) => write!(f, "{}", parse_error)
+            Self::InvalidTimestamp => write!(f, "Timestamp not valid. Please specify RFC3339 time.")
         }
     }
 }

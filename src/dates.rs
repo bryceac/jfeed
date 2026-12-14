@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use chrono::prelude::*;
+use jiff::Timestamp;
 use serde::{ Serialize, Deserialize, Serializer, ser::SerializeStruct };
 
 use crate::DatesBuildError;
@@ -14,9 +14,9 @@ use crate::DatesBuildError;
 #[serde(try_from = "DatesDes")]
 pub struct Dates {
     #[serde(rename = "date_published", skip_serializing_if = "Option::is_none")]
-    pub published: Option<DateTime<Utc>>,
+    pub published: Option<Timestamp>,
     #[serde(rename = "date_modified", skip_serializing_if = "Option::is_none")]
-    pub modified: Option<DateTime<Utc>>,
+    pub modified: Option<Timestamp>,
 }
 
 impl Dates {
@@ -60,29 +60,29 @@ impl DatesBuilder {
      */
     pub fn build(&self) -> Result<Dates, DatesBuildError> {
         match (self.published.clone(), self.modified.clone()) {
-            (Some(published), Some(modified)) => if let Err(error) = DateTime::parse_from_rfc3339(&published) {
-                Err(DatesBuildError::DateParseError(error))
-            } else if let Err(error) = DateTime::parse_from_rfc3339(&modified) {
-                Err(DatesBuildError::DateParseError(error))
+            (Some(published), Some(modified)) => if let Err(_) = published.parse::<Timestamp>() {
+                Err(DatesBuildError::InvalidTimestamp)
+            } else if let Err(_) = modified.parse::<Timestamp>() {
+                Err(DatesBuildError::InvalidTimestamp)
             } else {
                 Ok(Dates {
-                    published: Some(DateTime::parse_from_rfc3339(&published).unwrap().into()),
-                    modified: Some(DateTime::parse_from_rfc3339(&modified).unwrap().into())
+                    published: Some(published.parse().unwrap()),
+                    modified: Some(modified.parse().unwrap())
                 })
             },
-            (Some(published), None) => match DateTime::parse_from_rfc3339(&published) {
+            (Some(published), None) => match published.parse() {
                 Ok(date_published) => Ok(Dates { 
-                    published: Some(date_published.into()), 
+                    published: Some(date_published), 
                     modified: None 
                 }),
-                Err(error) => Err(DatesBuildError::DateParseError(error))
+                Err(_) => Err(DatesBuildError::InvalidTimestamp)
             },
-            (None, Some(modified)) => match DateTime::parse_from_rfc3339(&modified) {
+            (None, Some(modified)) => match modified.parse() {
                 Ok(date_modified) => Ok(Dates { 
                     published: None, 
-                    modified: Some(date_modified.into()) 
+                    modified: Some(date_modified) 
                 }),
-                Err(error) => Err(DatesBuildError::DateParseError(error))
+                Err(_) => Err(DatesBuildError::InvalidTimestamp)
             },
             (None, None) => Err(DatesBuildError::NoDates)
         }
@@ -126,11 +126,11 @@ impl Serialize for Dates {
             let mut state = serializer.serialize_struct("Dates", 2)?;
             
             if let Some(date_published) = self.published {
-                state.serialize_field("date_published", &date_published.to_rfc3339())?;
+                state.serialize_field("date_published", &date_published.to_string())?;
             }
 
             if let Some(date_modified) = self.modified {
-                state.serialize_field("date_modified", &date_modified.to_rfc3339())?;
+                state.serialize_field("date_modified", &date_modified.to_string())?;
             }
 
             state.end()
