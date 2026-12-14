@@ -6,7 +6,7 @@
 
 **Description:** A crate for Rust that allows one to read and write JSON feeds.
 
-**Version:** 0.1.3
+**Version:** 0.1.4
 
 ## Notes
 
@@ -34,6 +34,11 @@ This crate has been tested on Rust 1.93 on macOS Tahoe. It is not known if it wi
 <dd>
 <p>Fix date builder for when only modified date is given.</p>
 <p>Released 12/8/2026</p>
+</dd>
+<dt style="font-weight:bold">0.1.4</dt>
+<dd>
+<p>Migrate to jiff crate.</p>
+<p>Released 12/13/2026</p>
 </dd>
 </dl>
 
